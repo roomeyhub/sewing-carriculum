@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Sewing Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f0e8c8;        /* creamy yellow background */
+  --cream:#f8f2dc;
+  --black:#1a1a10;
+  --shadow:3px 3px 0 #1a1a10;
+  --shadow-sm:2px 2px 0 #1a1a10;
+
+  /* box title bar colors */
+  --pink:  #e8a0b4;
+  --green: #a8c890;
+  --purple:#b8a0d8;
+  --blue:  #90b8d8;
+  --orange:#e8c090;
+  --sage:  #a0c0a8;
+
+  /* card colors matching reference */
+  --c0:#e8a0b4; /* pink */
+  --c1:#a8c890; /* green */
+  --c2:#b8a0d8; /* purple */
+  --c3:#90b8d8; /* blue */
+  --c4:#e8c090; /* orange/sand */
+  --c5:#a0c0a8; /* sage */
+  --c6:#e8a0b4;
+  --c7:#a8c890;
+  --c8:#b8a0d8;
+  --c9:#90b8d8;
+  --c10:#e8c090;
+  --c11:#a0c0a8;
+
+  --icon-pink:#e8789a;
+  --mono:'Space Mono',monospace;
+  --vt:'VT323',monospace;
+}
+
+html,body{height:100%;overflow:hidden;font-family:var(--mono);background:var(--bg);}
+
+.app{width:100vw;height:100vh;display:flex;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sb{width:200px;background:var(--bg);border-right:2px solid var(--black);flex-shrink:0;display:flex;flex-direction:column;overflow:hidden;}
+
+.sb-logo{padding:12px 14px;border-bottom:2px solid var(--black);background:var(--pink);}
+.sb-logo-title{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--black);letter-spacing:.5px;line-height:1.3;text-transform:uppercase;}
+.sb-logo-sub{font-size:9px;color:var(--black);opacity:.7;margin-top:1px;}
+
+.sb-scroll{flex:1;overflow-y:auto;padding:4px 0;}
+.sb-scroll::-webkit-scrollbar{width:6px;}
+.sb-scroll::-webkit-scrollbar-track{background:var(--cream);}
+.sb-scroll::-webkit-scrollbar-thumb{background:var(--black);border-radius:0;}
+
+.sb-sec{padding:10px 12px 3px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--black);opacity:.5;}
+
+.nb{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:11px;font-weight:700;color:var(--black);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:var(--mono);border-left:3px solid transparent;transition:background .08s;}
+.nb:hover{background:var(--cream);}
+.nb.active{background:var(--cream);border-left-color:var(--black);border-bottom:1.5px solid var(--black);}
+.nb .ic{font-size:13px;width:16px;text-align:center;flex-shrink:0;}
+
+.sb-div{height:2px;background:var(--black);margin:6px 8px;opacity:.15;}
+
+.week-toggle{display:flex;align-items:center;gap:7px;padding:6px 14px;font-size:10px;font-weight:700;color:var(--black);cursor:pointer;width:100%;border:none;background:none;text-align:left;font-family:var(--mono);border-left:3px solid transparent;transition:background .08s;}
+.week-toggle:hover{background:var(--cream);}
+.week-toggle.active{background:var(--cream);border-left-color:var(--black);}
+.wt-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;border:1.5px solid var(--black);}
+
+.sb-foot{border-top:2px solid var(--black);padding:10px 12px;background:var(--bg);}
+.sb-prog-lbl{display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--black);margin-bottom:5px;}
+.sb-prog-track{height:10px;background:var(--cream);border:2px solid var(--black);border-radius:0;}
+.sb-prog-fill{height:100%;background:var(--pink);transition:width .4s;}
+
+/* ── RIGHT PANEL ── */
+.rp{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.tb{border-bottom:2px solid var(--black);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:46px;flex-shrink:0;background:var(--orange);}
+.tb-title{font-family:var(--mono);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.tb-right{display:flex;gap:8px;align-items:center;}
+.sbadge{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--black);padding:3px 10px;background:var(--cream);box-shadow:var(--shadow-sm);font-size:11px;font-weight:700;}
+.sbadge.hl{background:var(--pink);}
+.sbadge-n{font-family:var(--mono);font-size:14px;font-weight:700;}
+.sbadge-l{font-size:9px;opacity:.7;}
+.back-btn{border:2px solid var(--black);background:var(--cream);padding:4px 10px;cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:700;box-shadow:var(--shadow-sm);transition:all .08s;}
+.back-btn:hover{background:var(--bg);box-shadow:1px 1px 0 var(--black);transform:translate(1px,1px);}
+
+.content{flex:1;overflow-y:auto;padding:18px 20px;background:var(--bg);}
+.content::-webkit-scrollbar{width:8px;}
+.content::-webkit-scrollbar-track{background:var(--cream);border-left:2px solid var(--black);}
+.content::-webkit-scrollbar-thumb{background:var(--black);}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── NEOBRUTALIST WINDOW ── */
+.win{border:2px solid var(--black);background:var(--cream);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;}
+.win-bar{padding:5px 10px;border-bottom:2px solid var(--black);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.win-bar-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;flex:1;}
+.win-bar-dots{display:flex;gap:4px;}
+.win-dot{width:10px;height:10px;border:1.5px solid var(--black);border-radius:50%;cursor:pointer;}
+.win-body{padding:14px;}
+.win-link{font-size:9px;font-weight:700;color:var(--black);letter-spacing:.5px;cursor:pointer;background:none;border:none;font-family:var(--mono);padding:0;text-decoration:underline;}
+.win-link:hover{opacity:.7;}
+
+/* HOME */
+.home-grid{display:grid;grid-template-columns:1fr 260px;gap:14px;align-items:start;}
+.home-left{display:flex;flex-direction:column;gap:14px;}
+.home-right{display:flex;flex-direction:column;gap:14px;}
+
+/* MASCOT WINDOW */
+.mascot-win{border:2px solid var(--black);background:var(--purple);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
+.mascot-win-bar{padding:5px 10px;border-bottom:2px solid var(--black);display:flex;align-items:center;gap:8px;background:var(--purple);}
+.mascot-win-bar-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.mascot-body{padding:14px 16px;display:flex;gap:14px;align-items:flex-start;}
+.mascot-face{font-size:52px;flex-shrink:0;line-height:1;cursor:pointer;transition:transform .2s;}
+.mascot-face:hover{transform:scale(1.1) rotate(-5deg);}
+.mascot-right{flex:1;}
+.mascot-name{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--black);opacity:.6;margin-bottom:6px;}
+.mascot-quote{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--black);line-height:1.5;background:var(--cream);border:2px solid var(--black);padding:10px 14px;box-shadow:var(--shadow-sm);}
+.mascot-next-btn{margin-top:8px;border:2px solid var(--black);background:var(--pink);padding:5px 12px;font-family:var(--mono);font-size:10px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);transition:all .08s;text-transform:uppercase;letter-spacing:.5px;}
+.mascot-next-btn:hover{transform:translate(2px,2px);box-shadow:none;}
+
+/* STAT PILLS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.stat-box{border:2px solid var(--black);padding:12px;box-shadow:var(--shadow);}
+.stat-box-n{font-family:var(--mono);font-size:28px;font-weight:700;line-height:1;}
+.stat-box-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:3px;opacity:.6;}
+
+/* CURRENT WEEK */
+.cw-bar{padding:8px 12px 6px;border-bottom:2px solid var(--black);}
+.cw-tag{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;}
+.cw-title{font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.25;margin-top:2px;}
+.cw-hrs{font-size:9px;font-weight:700;opacity:.6;margin-top:2px;}
+.cw-days{}
+.cw-day-row{display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(0,0,0,.12);align-items:flex-start;}
+.cw-day-row:last-child{border-bottom:none;}
+.cw-day-tag{border:1.5px solid var(--black);font-size:8px;font-weight:700;padding:2px 6px;white-space:nowrap;flex-shrink:0;margin-top:1px;background:var(--cream);}
+.cw-day-txt{font-size:11px;color:var(--black);line-height:1.45;}
+.cw-proj{display:inline-flex;align-items:center;gap:6px;background:var(--pink);border:1.5px solid var(--black);font-size:9px;font-weight:700;padding:4px 10px;margin:8px 12px;text-transform:uppercase;letter-spacing:.3px;}
+
+/* PROGRESS */
+.prog-track{height:14px;background:var(--cream);border:2px solid var(--black);margin-bottom:10px;}
+.prog-fill{height:100%;background:var(--pink);transition:width .5s;}
+.prog-lbl-row{display:flex;justify-content:space-between;font-size:9px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.mpr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.mpr-lbl{font-size:10px;font-weight:700;width:155px;flex-shrink:0;}
+.mpr-track{flex:1;height:10px;background:var(--cream);border:1.5px solid var(--black);}
+.mpr-fill{height:100%;}
+.mpr-pct{font-size:9px;font-weight:700;width:26px;text-align:right;flex-shrink:0;}
+
+/* MINI GRID */
+.mini-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.mini-card{border:2px solid var(--black);cursor:pointer;overflow:hidden;transition:box-shadow .08s;box-shadow:2px 2px 0 var(--black);}
+.mini-card:hover{box-shadow:none;transform:translate(2px,2px);}
+.mini-card.done{opacity:.55;}
+.mini-card-top{padding:5px 6px;border-bottom:1.5px solid var(--black);}
+.mini-card-num{font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.5;}
+.mini-card-title{font-size:8.5px;font-weight:700;line-height:1.2;margin-top:1px;}
+.mini-card-body{padding:4px 6px;background:var(--cream);}
+.mini-proj-dot{display:inline-block;width:6px;height:6px;background:var(--icon-pink);border:1px solid var(--black);border-radius:0;}
+
+/* CALENDAR */
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.cal-month-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.cal-arrow{border:2px solid var(--black);background:var(--cream);width:22px;height:22px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:2px 2px 0 var(--black);}
+.cal-arrow:hover{box-shadow:none;transform:translate(2px,2px);}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:3px;}
+.cal-dow-cell{text-align:center;font-size:8px;font-weight:700;letter-spacing:.5px;opacity:.5;padding:2px 0;}
+.cal-days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-day{text-align:center;font-size:10px;font-weight:700;padding:4px 2px;cursor:pointer;border:1px solid transparent;transition:all .08s;}
+.cal-day:hover{background:var(--cream);border-color:var(--black);}
+.cal-day.other{opacity:.25;}
+.cal-day.today{background:var(--black);color:var(--cream);}
+.cal-week-item{display:flex;align-items:center;gap:7px;padding:5px 7px;border:1.5px solid var(--black);cursor:pointer;margin-bottom:4px;background:var(--cream);box-shadow:2px 2px 0 var(--black);font-size:10px;font-weight:700;}
+.cal-week-item:hover{box-shadow:none;transform:translate(2px,2px);}
+
+/* PROJECTS */
+.proj-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.proj-item:last-child{border-bottom:none;}
+.proj-cb{width:16px;height:16px;border:2px solid var(--black);flex-shrink:0;cursor:pointer;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.proj-cb.done{background:var(--pink);}
+.proj-name{font-size:11px;font-weight:700;flex:1;}
+.proj-wk{font-size:9px;opacity:.55;font-weight:700;}
+
+/* RESOURCES */
+.res-quick{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.res-quick:last-child{border-bottom:none;}
+.res-quick-icon{font-size:14px;flex-shrink:0;color:var(--icon-pink);}
+.res-quick-name{font-size:11px;font-weight:700;flex:1;}
+.res-quick-url{font-size:9px;opacity:.55;}
+.rqpill{font-size:8px;font-weight:700;padding:2px 6px;border:1.5px solid var(--black);text-transform:uppercase;letter-spacing:.5px;flex-shrink:0;}
+.rqpill.free{background:var(--green);}
+.rqpill.paid{background:var(--orange);}
+
+/* ── ALL WEEKS SCHEDULE ── */
+.month-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.month-heading::after{content:'';flex:1;height:2px;background:var(--black);}
+.weeks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.wcard{border:2px solid var(--black);cursor:pointer;overflow:hidden;box-shadow:var(--shadow);transition:all .08s;}
+.wcard:hover{box-shadow:1px 1px 0 var(--black);transform:translate(2px,2px);}
+.wcard.done{opacity:.6;}
+.wcard-top{padding:8px 10px;border-bottom:2px solid var(--black);}
+.wcard-c0 .wcard-top{background:var(--c0);}
+.wcard-c1 .wcard-top{background:var(--c1);}
+.wcard-c2 .wcard-top{background:var(--c2);}
+.wcard-c3 .wcard-top{background:var(--c3);}
+.wcard-c4 .wcard-top{background:var(--c4);}
+.wcard-c5 .wcard-top{background:var(--c5);}
+.wcard-c6 .wcard-top{background:var(--c0);}
+.wcard-c7 .wcard-top{background:var(--c1);}
+.wcard-c8 .wcard-top{background:var(--c2);}
+.wcard-c9 .wcard-top{background:var(--c3);}
+.wcard-c10 .wcard-top{background:var(--c4);}
+.wcard-c11 .wcard-top{background:var(--c5);}
+.wcard-num{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;}
+.wcard-title{font-size:11px;font-weight:700;line-height:1.3;margin-top:2px;}
+.wcard-hrs{font-size:9px;opacity:.55;font-weight:700;margin-top:2px;}
+.wcard-check{display:inline-block;font-size:11px;font-weight:700;float:right;}
+.wcard-body{padding:8px 10px;background:var(--cream);}
+.wcard-day{font-size:10px;color:var(--black);line-height:1.4;padding:2px 0;display:flex;align-items:flex-start;gap:5px;}
+.wcard-day::before{content:'›';opacity:.4;flex-shrink:0;}
+.wcard-proj{display:inline-block;background:var(--pink);border:1.5px solid var(--black);font-size:8px;font-weight:700;padding:2px 7px;margin-top:6px;text-transform:uppercase;letter-spacing:.3px;}
+
+/* ── DETAIL VIEW ── */
+.detail-head-bar{padding:8px 14px;border-bottom:2px solid var(--black);display:flex;justify-content:space-between;align-items:flex-start;gap:14px;}
+.d-tag{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:3px;}
+.d-title{font-family:var(--mono);font-size:20px;font-weight:700;line-height:1.15;outline:none;border:none;background:transparent;cursor:text;display:block;width:100%;}
+.d-title:focus{background:rgba(255,255,255,.5);}
+.d-hrs{font-size:9px;font-weight:700;opacity:.55;margin-top:3px;}
+.done-btn{border:2px solid var(--black);background:var(--cream);padding:7px 14px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);flex-shrink:0;text-transform:uppercase;letter-spacing:.5px;}
+.done-btn:hover{box-shadow:none;transform:translate(2px,2px);}
+.done-btn.done{background:var(--pink);}
+.proj-banner{background:var(--orange);border:2px solid var(--black);padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-sm);}
+.proj-banner-sub{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:2px;}
+.proj-banner-name{font-size:13px;font-weight:700;outline:none;border:none;background:transparent;cursor:text;display:block;font-family:var(--mono);}
+.detail-cols{display:grid;grid-template-columns:1fr 280px;gap:14px;}
+
+/* TEACHER */
+.teacher-win{background:var(--green);border:2px solid var(--black);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
+.teacher-bar{padding:5px 10px;border-bottom:2px solid var(--black);background:var(--green);}
+.teacher-bar-title{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.teacher-body{padding:12px;display:flex;gap:12px;align-items:flex-start;}
+.teacher-icon{font-size:28px;flex-shrink:0;color:var(--icon-pink);}
+.teacher-msg{font-size:12px;line-height:1.55;color:var(--black);}
+
+/* DAY PANELS */
+.day-win{border:2px solid var(--black);background:var(--cream);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;}
+.day-win-bar{border-bottom:2px solid var(--black);padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.day-label-tag{border:1.5px solid var(--black);font-size:9px;font-weight:700;padding:2px 8px;text-transform:uppercase;letter-spacing:.5px;}
+.day-win-title{font-size:11px;font-weight:700;flex:1;}
+.day-hint{font-size:9px;opacity:.5;font-weight:700;}
+.day-desc{font-size:11.5px;line-height:1.55;color:var(--black);padding:10px 12px;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.todo-list{padding:8px 12px;}
+.todo-item{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08);}
+.todo-item:last-child{border-bottom:none;}
+.todo-cb{width:16px;height:16px;border:2px solid var(--black);flex-shrink:0;cursor:pointer;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:1px;}
+.todo-cb.done{background:var(--green);}
+.todo-text{font-size:12px;line-height:1.5;flex:1;outline:none;border:none;background:transparent;font-family:var(--mono);cursor:text;resize:none;}
+.todo-text.done-txt{text-decoration:line-through;opacity:.45;}
+.add-todo-btn{width:calc(100% - 24px);margin:6px 12px 10px;border:1.5px dashed rgba(0,0,0,.3);background:transparent;padding:6px;font-size:10px;font-weight:700;font-family:var(--mono);cursor:pointer;text-transform:uppercase;letter-spacing:.5px;}
+.add-todo-btn:hover{border-color:var(--black);background:var(--bg);}
+
+/* LINKS */
+.link-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.link-item:last-child{border-bottom:none;}
+.link-icon{font-size:20px;flex-shrink:0;color:var(--icon-pink);}
+.link-name{font-size:12px;font-weight:700;}
+.link-url{font-size:9px;font-weight:700;opacity:.6;text-decoration:underline;cursor:pointer;margin-top:1px;}
+.link-desc{font-size:10.5px;opacity:.7;margin-top:2px;line-height:1.4;}
+.link-pill{font-size:8px;font-weight:700;padding:2px 6px;border:1.5px solid var(--black);text-transform:uppercase;letter-spacing:.5px;align-self:flex-start;flex-shrink:0;margin-top:2px;}
+.link-pill.free{background:var(--green);}
+.link-pill.paid{background:var(--orange);}
+
+/* NOTES */
+.note-block{padding:8px 11px;border-left:4px solid;font-size:11.5px;line-height:1.55;margin-bottom:8px;}
+.note-block:last-child{margin-bottom:0;}
+.note-block.theory{background:#e8d8f4;border-color:var(--purple);}
+.note-block.warn{background:#f4e0d0;border-color:#c87840;}
+.note-block.info{background:#d8e8f4;border-color:var(--blue);}
+.note-block.tip{background:#d8f4e0;border-color:var(--sage);}
+.note-edit{outline:none;border:none;background:transparent;font-family:var(--mono);font-size:inherit;color:inherit;width:100%;resize:none;cursor:text;line-height:1.55;}
+
+/* GUIDE */
+.guide-step{display:flex;gap:10px;padding:9px 0;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.guide-step:last-child{border-bottom:none;}
+.step-num{width:22px;height:22px;background:var(--black);color:var(--cream);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-title{font-size:11.5px;font-weight:700;margin-bottom:2px;}
+.step-desc{font-size:10.5px;opacity:.65;line-height:1.4;}
+
+/* PROGRESS PAGE */
+.prog-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.psc{border:2px solid var(--black);padding:14px;box-shadow:var(--shadow);}
+.psc-n{font-size:32px;font-weight:700;line-height:1;}
+.psc-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.6;margin-top:3px;}
+.prog-bar-wrap{border:2px solid var(--black);padding:12px 14px;margin-bottom:12px;background:var(--cream);box-shadow:var(--shadow);}
+.prog-bar-top{display:flex;justify-content:space-between;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.prog-bar-track2{height:14px;background:var(--bg);border:2px solid var(--black);}
+.prog-bar-fill2{height:100%;background:var(--pink);transition:width .5s;}
+.prog-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.check-item{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1.5px solid rgba(0,0,0,.1);}
+.check-item:last-child{border-bottom:none;}
+.check-box{width:16px;height:16px;border:2px solid var(--black);flex-shrink:0;cursor:pointer;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.check-box.done{background:var(--pink);}
+.check-name{font-size:11px;font-weight:700;flex:1;line-height:1.3;}
+.check-meta{font-size:9px;opacity:.5;font-weight:700;flex-shrink:0;}
+
+/* RESOURCES PAGE */
+.res-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.rpc{border:2px solid var(--black);padding:14px;background:var(--cream);box-shadow:var(--shadow);transition:all .08s;}
+.rpc:hover{box-shadow:none;transform:translate(2px,2px);}
+.rpc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;}
+.rpc-name{font-size:12.5px;font-weight:700;}
+.rpc-url{font-size:9px;opacity:.6;font-weight:700;text-decoration:underline;margin-bottom:6px;display:block;}
+.rpc-desc{font-size:11px;opacity:.7;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-title">🧵 Menu</div>
+  </div>
+  <div class="sb-scroll">
+    <div class="sb-sec">Navigate</div>
+    <button class="nb active" id="nav-overview" onclick="showView('overview')"><span class="ic">⌂</span> Home</button>
+    <button class="nb" id="nav-schedule" onclick="showView('schedule')"><span class="ic">▦</span> All Weeks</button>
+    <button class="nb" id="nav-progress" onclick="showView('progress')"><span class="ic">◎</span> Progress</button>
+    <button class="nb" id="nav-resources" onclick="showView('resources')"><span class="ic">📚</span> Resources</button>
+    <div class="sb-div"></div>
+    <div class="sb-sec">Weeks</div>
+    <div id="week-menu"></div>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-prog-lbl"><span>PROGRESS</span><span id="sb-pct">0%</span></div>
+    <div class="sb-prog-track"><div class="sb-prog-fill" id="sb-fill" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- RIGHT -->
+<div class="rp">
+  <div class="tb">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="back-btn" id="back-btn" onclick="showView('overview')" style="display:none">← BACK</button>
+      <div>
+        <div class="tb-title" id="tb-title">MY SEWING CURRICULUM</div>
+        <div style="font-size:9px;font-weight:700;opacity:.6;letter-spacing:.5px;margin-top:1px">12-WEEK SELF-STUDY PLAN</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="sbadge"><span class="sbadge-n" id="top-done">0</span><span class="sbadge-l">DONE</span></div>
+      <div class="sbadge"><span class="sbadge-n">12</span><span class="sbadge-l">WEEKS</span></div>
+      <div class="sbadge hl"><span class="sbadge-n" id="top-proj">0</span><span class="sbadge-l">PROJECTS</span></div>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+
+    <!-- HOME -->
+    <div class="view active" id="view-overview">
+      <!-- MASCOT -->
+      <div class="mascot-win">
+        <div class="mascot-win-bar"><span class="mascot-win-bar-title">🪡 Bobbin — Your Sewing Sidekick</span><div style="display:flex;gap:4px"><div class="win-dot" style="background:var(--pink)"></div><div class="win-dot" style="background:var(--green)"></div></div></div>
+        <div class="mascot-body">
+          <div class="mascot-face" onclick="nextMascotMsg()" title="Click for a new message!">🪡</div>
+          <div class="mascot-right">
+            <div class="mascot-name">Bobbin says:</div>
+            <div class="mascot-quote" id="mascot-quote">Loading encouragement…</div>
+            <button class="mascot-next-btn" onclick="nextMascotMsg()">→ New message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="stat-row">
+        <div class="stat-box" style="background:var(--pink);box-shadow:var(--shadow)"><div class="stat-box-n" id="hs-done">0</div><div class="stat-box-l">Weeks Done</div></div>
+        <div class="stat-box" style="background:var(--green);box-shadow:var(--shadow)"><div class="stat-box-n" id="hs-proj">0</div><div class="stat-box-l">Projects</div></div>
+        <div class="stat-box" style="background:var(--orange);box-shadow:var(--shadow)"><div class="stat-box-n" id="hs-pct">0%</div><div class="stat-box-l">Progress</div></div>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-left">
+          <!-- Current week -->
+          <div class="win" style="background:var(--cream)">
+            <div class="win-bar" style="background:var(--blue)"><span class="win-bar-title">📌 Current Week</span><button class="win-link" id="cw-open-btn">OPEN →</button><div class="win-bar-dots"><div class="win-dot" style="background:var(--pink)"></div><div class="win-dot" style="background:var(--green)"></div></div></div>
+            <div id="cw-body"></div>
+          </div>
+          <!-- Progress -->
+          <div class="win">
+            <div class="win-bar" style="background:var(--sage)"><span class="win-bar-title">📊 Learning Progress</span><span style="font-size:9px;font-weight:700" id="prog-of">0 of 12 weeks</span></div>
+            <div class="win-body">
+              <div class="prog-lbl-row"><span>Overall</span><span id="hp-pct">0%</span></div>
+              <div class="prog-track"><div class="prog-fill" id="hp-fill" style="width:0%"></div></div>
+              <div id="mpr-rows"></div>
+            </div>
+          </div>
+          <!-- Mini weeks -->
+          <div class="win">
+            <div class="win-bar" style="background:var(--orange)"><span class="win-bar-title">▦ All 12 Weeks</span><button class="win-link" onclick="showView('schedule')">SEE ALL →</button></div>
+            <div style="padding:10px"><div class="mini-grid" id="mini-grid"></div></div>
+          </div>
+        </div>
+
+        <div class="home-right">
+          <!-- Calendar -->
+          <div class="win">
+            <div class="win-bar" style="background:var(--purple)"><span class="win-bar-title">📅 Schedule</span><div style="display:flex;align-items:center;gap:6px"><button class="cal-arrow" id="cal-prev">‹</button><span class="cal-month-lbl" id="cal-lbl" style="font-size:9px;font-weight:700"></span><button class="cal-arrow" id="cal-next">›</button></div></div>
+            <div class="win-body" style="padding:10px 12px">
+              <div class="cal-dow" id="cal-dow"></div>
+              <div class="cal-days-grid" id="cal-days"></div>
+              <div id="cal-weeks" style="margin-top:8px"></div>
+            </div>
+          </div>
+          <!-- Projects -->
+          <div class="win">
+            <div class="win-bar" style="background:var(--pink)"><span class="win-bar-title">🧵 Projects</span></div>
+            <div class="win-body" style="padding:8px 12px" id="home-proj"></div>
+          </div>
+          <!-- Resources -->
+          <div class="win">
+            <div class="win-bar" style="background:var(--green)"><span class="win-bar-title">📚 Key Resources</span><button class="win-link" onclick="showView('resources')">ALL →</button></div>
+            <div style="padding:6px 12px 10px" id="home-res"></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /overview -->
+
+    <!-- SCHEDULE -->
+    <div class="view" id="view-schedule">
+      <div style="margin-bottom:10px">
+        <div class="month-heading">MONTH 1 — SEWING FUNDAMENTALS</div>
+        <div class="weeks-grid" id="grid-1"></div>
+        <div class="month-heading">MONTH 2 — PATTERNMAKING &amp; TECHNICAL FABRICS</div>
+        <div class="weeks-grid" id="grid-2"></div>
+        <div class="month-heading">MONTH 3 — OUTDOOR SPECIALISATION</div>
+        <div class="weeks-grid" id="grid-3"></div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="view" id="view-detail">
+      <div class="win" id="detail-win">
+        <div class="detail-head-bar" id="detail-head"></div>
+        <div id="proj-area" style="padding:0 14px"></div>
+        <div class="detail-cols" style="padding:0 14px 14px" id="detail-cols"></div>
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="view" id="view-resources">
+      <div class="res-page-grid" id="res-grid"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="view" id="view-progress">
+      <div class="prog-stats-row" id="prog-stats"></div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-top"><span>OVERALL PROGRESS</span><span id="prog-pct-txt">0 of 12 weeks</span></div>
+        <div class="prog-bar-track2"><div class="prog-bar-fill2" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="prog-cols">
+        <div class="win"><div class="win-bar" style="background:var(--pink)"><span class="win-bar-title">🧵 Projects</span></div><div class="win-body" id="prog-proj"></div></div>
+        <div class="win"><div class="win-bar" style="background:var(--green)"><span class="win-bar-title">✓ Weeks</span></div><div class="win-body" id="prog-weeks"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const CC=['#e8a0b4','#a8c890','#b8a0d8','#90b8d8','#e8c090','#a0c0a8','#e8a0b4','#a8c890','#b8a0d8','#90b8d8','#e8c090','#a0c0a8'];
+
+const MASCOT_MSGS=[
+  "You're literally making clothes from scratch. That's MAGIC. ✨",
+  "Unpicking seams isn't failing — it's just sewing in reverse. Very zen.",
+  "Your thread tension might be off but your DEDICATION is perfect 🧵",
+  "Fun fact: even Chanel stabbed herself with pins. You're in good company.",
+  "The garment won't sew itself. But also… take a snack break first 🍪",
+  "Every expert sewist has a drawer of disasters. You're building yours! 🎉",
+  "If the fabric is fighting you, the fabric is wrong. Not you.",
+  "You're not just learning to sew — you're learning to think in 3D. That's huge.",
+  "Reminder: even a wonky seam beats buying fast fashion. 💚",
+  "The crotch seam is just a seam shaped like ambition. You've got this.",
+  "Press your seams. Iron them. Caress them. They deserve love too. 🔥",
+  "Your future hiking jacket is out there, waiting to exist. Don't keep it waiting!",
+  "Fabric is just expensive paper with better vibes. Treat it accordingly.",
+  "A walking foot changed lives. If you don't have one, today might be the day.",
+  "You are making things that will outlast fast fashion by decades. Legend. 🌿",
+  "Thread counts, stitch lengths, seam allowances — you're basically an engineer now.",
+  "Ripstop nylon isn't scary. It's just nylon that refuses to give up. Like you! 💪",
+  "When in doubt, check the grain line. Always the grain line.",
+  "Today's messy seam is next week's 'honestly which one was hard again?'",
+  "Bobbin tip: buy fabric you love. Sewing mediocre fabric is a punishment.",
+];
+let lastMsgIdx=-1;
+function nextMascotMsg(){
+  let idx;do{idx=Math.floor(Math.random()*MASCOT_MSGS.length);}while(idx===lastMsgIdx);
+  lastMsgIdx=idx;
+  document.getElementById('mascot-quote').textContent=MASCOT_MSGS[idx];
+}
+nextMascotMsg();
+
+const W=[
+  {num:1,month:1,title:"Meet Your Machine",hours:"6–7",
+    teacherMsg:"Welcome to Week 1! Before you can sew anything beautiful, you need to become friends with your machine. Every minute spent here saves hours of frustration later.",
+    days:[
+      {label:"Day 1",title:"Machine Setup & Test Stitches",text:"Inspect the machine — oil it, change the needle, wind the bobbin. Sew test stitches on different fabrics.",todos:["Oil the machine following the manual","Change to a fresh universal needle (size 80/12)","Wind and insert the bobbin correctly","Sew straight lines on 3 different fabric swatches","Test stitch tension on each fabric"]},
+      {label:"Day 2",title:"Sewing Basics Videos",text:"Watch Professor Pincushion's 'Sewing Basics' playlist — first 3–4 videos. Take notes on unfamiliar terms.",todos:["Watch 'Sewing Basics' playlist on professorpincushion.com","Write down any unfamiliar terms","Practice curves and corners on scrap fabric"]},
+      {label:"Day 3",title:"First Mini Project",text:"Sew a small pouch or pillowcase — no pattern, just rectangles. Focus on straight seams and backstitching.",todos:["Cut two rectangles of equal size","Sew three sides with 1.5cm seam allowance","Backstitch at start and end of every seam","Turn right side out and press flat"]},
+      {label:"Day 4",title:"MoMA Course Intro",text:"Sign up for MoMA 'Fashion as Design' on Coursera. Watch the intro and first 1–2 videos. Free to audit.",todos:["Sign up at coursera.org/learn/fashion-design","Watch intro module","Save interesting images to a mood board"]},
+    ],
+    notes:[{type:"theory",text:"📖 MoMA course: watch 1–2 videos per week at your own pace throughout all 12 weeks. No rush!"},{type:"tip",text:"✂️ Keep a fabric scrap bag for practice. Never throw away offcuts — they're perfect for testing stitches."}],
+    links:[{icon:"🎓",name:"Professor Pincushion",url:"professorpincushion.com",desc:"Sewing Basics playlist — start here",price:"free"},{icon:"🎨",name:"MoMA Fashion as Design",url:"coursera.org/learn/fashion-design",desc:"Art museum course on why clothes are made the way they are",price:"free"}],
+    resources:["Professor Pincushion","MoMA 'Fashion as Design'"]},
+  {num:2,month:1,title:"First Pattern — Simple Skirt",hours:"6–7",
+    teacherMsg:"Your first real pattern! An elastic waist skirt is the perfect first garment. By the end of this week you'll understand what all those lines and symbols mean.",
+    days:[
+      {label:"Day 1",title:"Take Measurements",text:"Take your body measurements accurately. These are the foundation of everything you'll make.",todos:["Watch 'How to Take Body Measurements' on Professor Pincushion","Measure waist, hips, and desired skirt length","Write measurements in a dedicated notebook"]},
+      {label:"Day 2",title:"Find & Read the Pattern",text:"Download a free elastic-waist skirt pattern. Read the WHOLE thing before cutting anything.",todos:["Search 'free elastic waist skirt pattern PDF beginner'","Read all instructions once through","Identify your size on the size chart","Gather: fabric scissors, pins, chalk, iron"]},
+      {label:"Day 3",title:"Cut & Sew",text:"Cut your fabric and sew the skirt in cheap cotton. You'll make a better one later!",todos:["Press fabric before cutting","Pin pattern pieces, cut carefully","Sew side seams with 1.5cm allowance","Fold and sew waistband channel","Thread elastic and close the gap","Try on and adjust if needed"]},
+    ],
+    notes:[{type:"info",text:"Don't buy expensive fabric for practice. Market cotton or old bed sheets are perfect."},{type:"tip",text:"✂️ The pattern says 'cut 2' — that means cut the same piece twice, usually for front and back."}],
+    links:[{icon:"✂️",name:"Professor Pincushion",url:"professorpincushion.com",desc:"'How to Take Body Measurements' video",price:"free"},{icon:"📐",name:"Karolina Żebrowska",url:"youtube.com/@karolinazebrowskax",desc:"Fashion history — pick any video that interests you this week",price:"free"}],
+    project:"Elastic-waist skirt",resources:["Professor Pincushion","Karolina Żebrowska"]},
+  {num:3,month:1,title:"Fabric 101",hours:"6–7",
+    teacherMsg:"Material knowledge is the most underrated skill in sewing. Understanding your fabric before you cut it is the difference between a garment that works and one that disappoints.",
+    days:[
+      {label:"Day 1",title:"Read the Fabric Guide",text:"Read the Complete Guide to Choosing Performance Fabrics from Road Trip Pattern Co.",todos:["Read roadtrippatterncompany.com/blog guide on performance fabrics","Notes: cotton vs polyester vs nylon vs fleece vs merino","Start a fabric swatch notebook"]},
+      {label:"Day 2",title:"Bernadette Banner",text:"Watch 1–2 Bernadette Banner videos on historic textiles — how fabric shapes silhouette.",todos:["Watch 1–2 Bernadette Banner videos on historic textiles","+ 1 MoMA course video","Note: how does fabric shape the garment's silhouette?"]},
+      {label:"Day 3",title:"Illustration Intro",text:"2–3 Zoë Hong videos for a taste of fashion illustration. Just awareness, no need to go deep.",todos:["Watch 2–3 Zoë Hong videos on fashion illustration","No need to practice yet — just absorb the concepts"]},
+      {label:"Day 4",title:"Touch Test + Mini Project",text:"Buy small fabric samples and sew a bag from ripstop or nylon.",todos:["Buy 30–50cm: cotton, fleece, ripstop nylon, jersey","Test each under the iron (press cloth on synthetics!)","Label swatches in your notebook","Sew simple bag from ripstop — straight seams only"]},
+    ],
+    notes:[{type:"theory",text:"📖 Label each swatch with care instructions, fabric content and where you bought it. You'll thank yourself later."},{type:"warn",text:"⚠️ Synthetics can melt under a hot iron. Always test on a scrap piece first and use a press cloth."}],
+    links:[{icon:"🏕️",name:"Road Trip Pattern Co. Blog",url:"roadtrippatterncompany.com/blog",desc:"Complete guide to choosing performance fabrics",price:"free"},{icon:"🎭",name:"Bernadette Banner",url:"youtube.com/BernadetteBanner",desc:"Historic textiles and how fabric creates silhouette",price:"free"},{icon:"✏️",name:"Zoë Hong",url:"youtube.com/zoehongteaches",desc:"Fashion illustration intro",price:"free"}],
+    resources:["Road Trip Pattern Co.","Bernadette Banner","Zoë Hong"]},
+  {num:4,month:1,title:"Elastic Trousers — First Try",hours:"6–7",
+    teacherMsg:"Trousers are more complex than a skirt — there's a crotch seam to navigate! Don't worry if it's not perfect. The goal is to understand the construction logic, not to make a perfect pair.",
+    days:[
+      {label:"Day 1",title:"Find Your Pattern",text:"Find the Dash Sweatpants from Petite Stitchery (free). Read all instructions carefully.",todos:["Search 'Dash Sweatpants Petite Stitchery free pattern'","Read all instructions once through","Identify crotch seam, inseam, side seam, waistband","+ 1 MoMA video"]},
+      {label:"Day 2",title:"Cut",text:"Cut in cotton fabric, paying attention to grain line.",todos:["Press fabric before cutting","Lay out pattern pieces on grain line","Cut carefully — don't rush","Transfer all markings (notches, dots) with chalk"]},
+      {label:"Day 3",title:"Sew",text:"Sew the trousers, focusing on the crotch seam and elastic waistband.",todos:["Sew front crotch seam","Sew back crotch seam","Join front and back at the side seams","Sew inseams","Fold waistband channel, insert elastic","Hem the legs"]},
+    ],
+    notes:[{type:"warn",text:"⚠️ The crotch seam is the hardest part. If it looks odd — that's very normal on a first try. You'll redo it in Month 2."},{type:"theory",text:"📖 Watch 1 Bernadette Banner video on garment construction for historical context."}],
+    links:[{icon:"👖",name:"Petite Stitchery — Dash Sweatpants",url:"petitestitchery.com",desc:"Free sweatpants pattern, good for beginners",price:"free"},{icon:"🎭",name:"Bernadette Banner",url:"youtube.com/BernadetteBanner",desc:"Garment construction — historical context",price:"free"}],
+    project:"Elastic-waist trousers",resources:["Professor Pincushion","Bernadette Banner"]},
+  {num:5,month:2,title:"How Patterns Work",hours:"5–6",
+    teacherMsg:"Now that you've made a few things, it's time to truly understand what you've been following. This is the knowledge that separates a confident sewer from someone who just copies instructions.",
+    days:[
+      {label:"Day 1",title:"Pattern Making Theory",text:"Watch Professor Pincushion's Pattern Making playlist — first 3 videos.",todos:["Watch 'Pattern Making' playlist first 3 videos","Learn: seam allowance, ease, grain line, notches, fold line","Take notes — these terms appear on every pattern"]},
+      {label:"Day 2",title:"Reverse-Engineer the Skirt",text:"Take the skirt from Week 2 and understand each piece.",todos:["Lay the skirt flat or take it apart","Identify each piece and understand what it does","Why is the waistband this width? Why this seam allowance?","+ 1 MoMA video"]},
+      {label:"Day 3",title:"Draft Your Own Pattern",text:"Draft a simple bag pattern from scratch with just a tape measure and paper.",todos:["Decide on a bag size and shape","Draw pieces on paper with seam allowance","Cut and sew the bag","Does it work? What would you change?"]},
+    ],
+    notes:[{type:"theory",text:"📖 MoMA course: aim to be halfway through by end of Month 2."},{type:"tip",text:"✂️ Ease is extra room in a pattern so you can move. Without ease, your garment would be skin-tight."}],
+    links:[{icon:"🎓",name:"Professor Pincushion",url:"professorpincushion.com",desc:"Pattern Making playlist",price:"free"},{icon:"🎨",name:"MoMA Fashion as Design",url:"coursera.org/learn/fashion-design",desc:"Continue at your own pace",price:"free"}],
+    resources:["Professor Pincushion","MoMA 'Fashion as Design'"]},
+  {num:6,month:2,title:"Hiking Trousers — Prep",hours:"6–7",
+    teacherMsg:"This is where things get exciting! Hiking trousers are your first real technical garment. This week we focus on pattern and fabric choice — rushing this step causes most problems later.",
+    days:[
+      {label:"Day 1",title:"Choose Your Pattern",text:"Download Granite Pants or Free Range Slacks. Read everything before cutting.",todos:["Download Granite Pants (roadtrippatterncompany.com) or Free Range Slacks (sewhouse7.com)","Read ALL instructions — don't skip the intro pages","Identify all pieces and their purpose","Check which size matches your measurements"]},
+      {label:"Day 2",title:"Source Your Fabric",text:"Find the right fabric. Supplex or ripstop nylon is ideal.",todos:["Read 'Complete Guide to Hiking Pants Fabric' on roadtrippatterncompany.com","Find fabric: Supplex, ripstop nylon, or stretch woven","If ordering online, do it now","Alternative: cotton canvas for a test version"]},
+      {label:"Day 3",title:"Cut & Mark",text:"Cut all pieces. Don't sew yet.",todos:["Wash and press fabric before cutting","Lay all pieces on grain line","Cut carefully with fabric scissors only","Transfer ALL markings: notches, dots, fold lines","Label pieces if needed"]},
+    ],
+    notes:[{type:"warn",text:"⚠️ With synthetic fabrics: iron on low heat (silk setting), press cloth mandatory. Direct iron = melt."},{type:"tip",text:"✂️ A 'muslin' is a test version in cheap fabric. Always worth making one before cutting expensive technical fabric."}],
+    links:[{icon:"🏕️",name:"Granite Pants",url:"roadtrippatterncompany.com",desc:"Excellent hiking trouser pattern with crotch gusset",price:"paid"},{icon:"👖",name:"Free Range Slacks",url:"sewhouse7.com",desc:"Comfortable high-waist trousers, great for hiking",price:"paid"},{icon:"📖",name:"Fabric Guide",url:"roadtrippatterncompany.com/blog",desc:"Complete guide to hiking pants performance fabrics",price:"free"}],
+    resources:["Road Trip Pattern Co.","Sew House Seven"]},
+  {num:7,month:2,title:"Hiking Trousers — Sewing",hours:"7",
+    teacherMsg:"The big build week! Go slowly — technical fabrics are less forgiving than cotton, and unpicking synthetic seams can damage the fabric. Slow and careful is always faster than having to redo it.",
+    days:[
+      {label:"Day 1",title:"Main Construction",text:"Sew the main body: crotch seam, side seams, inseams.",todos:["Attach walking foot if available","Sew front crotch seam, clip curves","Sew back crotch seam, clip curves","Join front and back at side seams","Sew inseams carefully"]},
+      {label:"Day 2",title:"Waistband & Finishing",text:"Add the waistband, elastic or drawstring, and hem.",todos:["Sew waistband to trouser body","Insert elastic or make drawstring casing","Thread elastic, secure ends","Hem the legs (try on first!)","Press with press cloth only"]},
+      {label:"Day 3",title:"Fit & Finish",text:"Try them on, analyse fit, make notes for next time.",todos:["Try on: check waist, hip, crotch depth, leg length","Note what you'd adjust next time","Press all seams","Take a photo for your portfolio! 📸"]},
+    ],
+    notes:[{type:"tip",text:"✂️ Use polyester thread on synthetic fabric — cotton thread can rot from moisture. Nylon weakens from UV."},{type:"info",text:"Problems? Post a photo on r/sewing — very helpful community."}],
+    links:[{icon:"🧵",name:"r/sewing",url:"reddit.com/r/sewing",desc:"Post photos and ask questions",price:"free"},{icon:"🚶",name:"LearnMYOG",url:"learnmyog.com",desc:"MYOG (Make Your Own Gear) community and tutorials",price:"free"}],
+    project:"Hiking trousers",resources:["Road Trip Pattern Co.","r/sewing"]},
+  {num:8,month:2,title:"Fleece Jacket",hours:"6",
+    teacherMsg:"Fleece doesn't fray, doesn't need finishing on raw edges, and is very forgiving. Perfect for learning jackets. By the end of this week you'll have a wearable outer layer!",
+    days:[
+      {label:"Day 1",title:"Pattern & Fabric",text:"Download Trail Jacket from Greenstyle. Buy your fleece.",todos:["Download Trail Jacket from greenstyle.com","Read all instructions","Buy fleece fabric — any weight works for learning","Finish the MoMA course if not done yet"]},
+      {label:"Day 2",title:"Cut & Start Sewing",text:"Cut and begin construction. Fleece doesn't need edge finishing.",todos:["Cut all pieces (no need to finish raw edges)","Sew body pieces together","Set in sleeves — take your time","Add zips or pockets if included"]},
+      {label:"Day 3",title:"Finish & Wear",text:"Complete all finishing, try it on, wear it with pride!",todos:["Sew cuffs and hem","Attach zip if included","Try on and check fit","Press (low heat, press cloth)","Wear it on your next outdoor outing! 🥾"]},
+    ],
+    notes:[{type:"tip",text:"✂️ Fleece is a knit — it stretches. Use a stretch stitch or slight zigzag, not a straight stitch (which will pop)."},{type:"info",text:"Fleece doesn't fray — you can leave raw edges on hidden seams. Saves time and is more comfortable."}],
+    links:[{icon:"🧥",name:"Trail Jacket — Greenstyle",url:"greenstyle.com",desc:"Versatile pattern: crew neck, half-zip or full-zip options",price:"paid"},{icon:"🎨",name:"MoMA Fashion as Design",url:"coursera.org/learn/fashion-design",desc:"Finish the course this week!",price:"free"}],
+    project:"Fleece jacket",resources:["Greenstyle","MoMA 'Fashion as Design'"]},
+  {num:9,month:3,title:"The Layering System",hours:"5",
+    teacherMsg:"Welcome to Month 3! This week is more theory than sewing — intentionally. Understanding the layering system properly will make every garment you sew more purposeful. This is the knowledge that separates outdoor gear from just 'clothes in technical fabric'.",
+    days:[
+      {label:"Day 1",title:"Layering Theory",text:"Read the complete guide on siemachtsewingblog.com.",todos:["Read 'Sewing Outdoor Gear' on siemachtsewingblog.com","Understand: base layer (moisture), mid (warmth), shell (weather)","Research: what materials work for each layer and why?","Make a diagram in your own words"]},
+      {label:"Day 2",title:"Plan Your Wardrobe",text:"Plan what you personally need for your outdoor activities.",todos:["List your outdoor activities (hiking, climbing, trail running?)","What season and temperature range do you need?","What do you already own that works?","Write a wishlist: what to make next?","Browse learnmyog.com and myogtutorials.com"]},
+      {label:"Day 3",title:"Trouser Alterations",text:"Revisit the hiking trousers from Week 7. Make fit adjustments.",todos:["Review your Week 7 fit notes","Make waist/hip/length adjustments","If happy — start planning next pair in better fabric"]},
+    ],
+    notes:[{type:"theory",text:"📖 Outdoor clothing evolved from 19th-century alpinists wearing thick wool to modern Gore-Tex. The principles — managing moisture, warmth and wind — never changed, only the materials."},{type:"warn",text:"MYOG resources: learnmyog.com and myogtutorials.com are your best outdoor sewing references from here on."}],
+    links:[{icon:"🏕️",name:"Siemacht Sewing Blog",url:"siemachtsewingblog.com",desc:"Guide to sewing outdoor clothing",price:"free"},{icon:"🎒",name:"LearnMYOG",url:"learnmyog.com",desc:"Make Your Own Gear — patterns, tutorials, community",price:"free"},{icon:"⛺",name:"Prickly Gorse / Myogtutorials",url:"myogtutorials.com",desc:"Patterns and generators for outdoor gear",price:"free"}],
+    resources:["LearnMYOG","Myogtutorials","Siemacht Sewing Blog"]},
+  {num:10,month:3,title:"Anorak or Softshell",hours:"7",
+    teacherMsg:"Your most ambitious project yet! Hood construction and zip pockets can feel scary the first time. Trust the instructions, go slowly, and remember: every expert sewist was once exactly where you are.",
+    days:[
+      {label:"Day 1",title:"Choose Pattern & Source Fabric",text:"Choose your pattern. Source fabric and seam tape.",todos:["Choose: LearnMYOG Anorak or Andes Jacket (itch-to-stitch.com)","Read ALL instructions before doing anything","Source fabric: softshell, ripstop nylon or windbreaker fabric","Buy seam tape if making waterproof version","Check you have the right needle (size 90/14 for thick fabrics)"]},
+      {label:"Day 2",title:"Cut & Body Construction",text:"Cut all pieces and sew the main body.",todos:["Cut all pieces carefully on grain line","Transfer all markings","Sew shoulder seams","Sew side seams","Attach sleeves"]},
+      {label:"Day 3",title:"Hood & Pockets",text:"The most technical parts. Go slowly.",todos:["Sew zip pockets step by step — don't skip any","Construct hood following instructions","Attach hood to neckline","Add hem and cuffs","Final check — anything unfinished?"]},
+    ],
+    notes:[{type:"tip",text:"✂️ Zip pockets: read instructions three times, lay out all pieces before sewing, sew slowly. Each step is simple on its own."},{type:"warn",text:"⚠️ When sewing through multiple layers of technical fabric, go slowly and use a longer stitch length (3.0–3.5mm)."}],
+    links:[{icon:"🧥",name:"LearnMYOG Anorak",url:"learnmyog.com",desc:"Oversized anorak with hood and kangaroo pocket",price:"free"},{icon:"🏔️",name:"Andes Jacket — Itch to Stitch",url:"itch-to-stitch.com",desc:"Softshell with lined hood, well-rated for beginners",price:"paid"}],
+    project:"Anorak or softshell jacket",resources:["LearnMYOG","Itch to Stitch"]},
+  {num:11,month:3,title:"Waterproofing & Seam Sealing",hours:"5",
+    teacherMsg:"Making a waterproof garment is one of the most satisfying things in sewing — it's genuinely useful and technically impressive. Get this right and your jacket will actually keep you dry!",
+    days:[
+      {label:"Day 1",title:"Waterproofing Theory",text:"Read the full seamwork.com rain jacket guide.",todos:["Read 'How to Sew a Rain Jacket' on seamwork.com","Understand DWR (Durable Water Repellent) coating","Understand: membrane vs DWR — which does what?","Research: what seam tape do you need?"]},
+      {label:"Day 2",title:"Seal the Seams",text:"Apply seam tape to the anorak. Test with water.",todos:["Buy the right seam tape for your fabric","Set iron to low heat — test on a scrap first","Apply seam tape to all main seams","Allow to cool before testing","Pour water on a seam and check","Reapply tape to any weak spots"]},
+      {label:"Day 3",title:"Plan Final Project",text:"Decide what to make for Week 12.",todos:["Review what you've made over 12 weeks","Choose final project: rain jacket, second hiking trousers, vest…","Download pattern if needed","Make a materials list"]},
+    ],
+    notes:[{type:"tip",text:"✂️ DWR makes water bead up on fabric surface. It wears off over time but can be refreshed with a special spray or tumble dryer."},{type:"info",text:"Seam tape: apply with press cloth at low heat, moving slowly. Lift and re-press rather than dragging the iron."}],
+    links:[{icon:"🌧️",name:"Seamwork — Rain Jacket Guide",url:"seamwork.com",desc:"Complete guide: DWR, seam tape, fabric choice",price:"free"},{icon:"🏕️",name:"Siemacht Sewing Blog",url:"siemachtsewingblog.com",desc:"Outdoor sewing techniques and materials",price:"free"}],
+    resources:["Seamwork"]},
+  {num:12,month:3,title:"Final Project",hours:"7",
+    teacherMsg:"You made it to Week 12! 🎉 Choose a project that challenges you a little but is achievable. It doesn't have to be perfect — it has to be FINISHED. Wear it, use it, and be proud of how far you've come!",
+    days:[
+      {label:"Day 1",title:"Plan & Prepare",text:"Finalise your project and gather everything.",todos:["Choose final project (rain jacket, hiking trousers v2, vest…)","Download pattern if needed","Buy fabric and notions","Re-read the pattern — especially the tricky parts","Make a build plan: what order?"]},
+      {label:"Day 2",title:"Build",text:"Cut and sew the main construction.",todos:["Press and cut fabric carefully","Transfer all markings","Sew main construction following pattern","Check fit as you go"]},
+      {label:"Day 3",title:"Finish & Celebrate",text:"Finish all details, press thoroughly, celebrate! 🎉",todos:["Complete all finishing details","Apply seam tape if waterproofing","Press everything (press cloth on synthetics)","Take photos for your portfolio 📸","Write yourself a note: what did you learn?","Wear it with pride! 🎉"]},
+    ],
+    notes:[{type:"theory",text:"📖 After 12 weeks you can see how fashion history, material science, and hands-on sewing are deeply connected. Silhouette follows fabric. Fabric follows function. Function has evolved for centuries."},{type:"tip",text:"✂️ What next? LearnMYOG for more outdoor patterns, Craftsy or Skillshare to deepen patternmaking skills."}],
+    links:[{icon:"🌧️",name:"Mundaring Raincoat — Etsy",url:"etsy.com",desc:"Search 'Mundaring Raincoat pattern' — great rain jacket",price:"paid"},{icon:"🎒",name:"LearnMYOG",url:"learnmyog.com",desc:"What to make after this curriculum",price:"free"}],
+    project:"Final outdoor project 🎉",resources:["LearnMYOG","r/sewing"]},
+];
+
+const R=[
+  {name:"Professor Pincushion",url:"professorpincushion.com",price:"free",icon:"🎓",desc:"120+ free videos on sewing basics, reading patterns, and machine setup."},
+  {name:"MoMA 'Fashion as Design'",url:"coursera.org/learn/fashion-design",price:"free",icon:"🎨",desc:"Museum of Modern Art course — 70+ garments. Free to audit."},
+  {name:"Karolina Żebrowska",url:"youtube.com/@karolinazebrowskax",price:"free",icon:"👒",desc:"Video essays on fashion history and vintage style."},
+  {name:"Bernadette Banner",url:"youtube.com/BernadetteBanner",price:"free",icon:"🪡",desc:"Reconstructs historic garments 1890–1914."},
+  {name:"Zoë Hong",url:"youtube.com/zoehongteaches",price:"free",icon:"✏️",desc:"Fashion illustration, figure drawing, colour theory."},
+  {name:"Road Trip Pattern Co.",url:"roadtrippatterncompany.com",price:"paid",icon:"🏕️",desc:"Outdoor garment patterns — Granite Pants and others. Free blog with guides."},
+  {name:"LearnMYOG",url:"learnmyog.com",price:"free",icon:"🎒",desc:"DIY patterns for ultralight packs and technical apparel."},
+  {name:"Myogtutorials",url:"myogtutorials.com",price:"free",icon:"⛺",desc:"Patterns, tutorials and pattern generators for custom outdoor gear."},
+  {name:"Seamwork",url:"seamwork.com",price:"free",icon:"🌧️",desc:"Free article 'How to Sew a Rain Jacket' — DWR, seam tape, waterproofing."},
+  {name:"Siemacht Sewing Blog",url:"siemachtsewingblog.com",price:"free",icon:"🏔️",desc:"Guide to sewing outdoor clothing — fabrics and techniques."},
+  {name:"r/sewing",url:"reddit.com/r/sewing",price:"free",icon:"💬",desc:"Active community. Post photos with questions, get real help."},
+  {name:"Sew House Seven",url:"sewhouse7.com",price:"paid",icon:"👖",desc:"Free Range Slacks — comfortable trousers with good mobility."},
+  {name:"Greenstyle",url:"greenstyle.com",price:"paid",icon:"🧥",desc:"Trail Jacket — versatile fleece top pattern."},
+  {name:"Itch to Stitch",url:"itch-to-stitch.com",price:"paid",icon:"🪡",desc:"Andes Jacket — softshell with lined hood."},
+];
+
+function load(){try{return JSON.parse(localStorage.getItem('msc_v2')||'{}')}catch{return{}}}
+function save(){try{localStorage.setItem('msc_v2',JSON.stringify(S))}catch{}}
+let S=load(),curIdx=null;
+
+// ── WEEK MENU ──
+function buildWeekMenu(){
+  const menu=document.getElementById('week-menu');menu.innerHTML='';
+  W.forEach((w,i)=>{
+    const btn=document.createElement('button');btn.className='week-toggle';btn.id='wt-'+i;
+    const done=!!S['d'+i];
+    btn.innerHTML=`<span class="wt-dot" style="background:${CC[i]};${done?'opacity:.4':''}"></span><span style="flex:1;text-align:left">Wk ${w.num}: ${(S['t'+i]||w.title).substring(0,16)}${done?' ✓':''}</span>`;
+    btn.onclick=()=>openDetail(i);
+    menu.appendChild(btn);
+  });
+}
+
+// ── CALENDAR ──
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function weekStart(i){const d=new Date();d.setDate(1);d.setDate(d.getDate()+i*7);return d;}
+function renderCal(){
+  document.getElementById('cal-lbl').textContent=MN[calM]+' '+calY;
+  const dow=document.getElementById('cal-dow');dow.innerHTML='';
+  ['M','T','W','T','F','S','S'].forEach(d=>{const c=document.createElement('div');c.className='cal-dow-cell';c.textContent=d;dow.appendChild(c);});
+  const grid=document.getElementById('cal-days');grid.innerHTML='';
+  const first=new Date(calY,calM,1);let sd=first.getDay();sd=sd===0?6:sd-1;
+  const dim=new Date(calY,calM+1,0).getDate(),today=new Date(),prev=new Date(calY,calM,0).getDate();
+  for(let i=0;i<sd;i++){const c=document.createElement('div');c.className='cal-day other';c.textContent=prev-sd+1+i;grid.appendChild(c);}
+  for(let d=1;d<=dim;d++){const c=document.createElement('div');const isTd=d===today.getDate()&&calM===today.getMonth()&&calY===today.getFullYear();c.className='cal-day'+(isTd?' today':'');c.textContent=d;grid.appendChild(c);}
+  const wl=document.getElementById('cal-weeks');wl.innerHTML='';
+  W.forEach((w,i)=>{
+    const ws=weekStart(i);if(ws.getMonth()!==calM||ws.getFullYear()!==calY)return;
+    const item=document.createElement('div');item.className='cal-week-item';
+    item.innerHTML=`<span style="width:10px;height:10px;border-radius:2px;background:${CC[i]};border:1.5px solid #1a1a10;flex-shrink:0;display:inline-block"></span><span style="flex:1;font-size:10px;font-weight:700">Wk ${w.num}: ${S['t'+i]||w.title}</span><span style="font-size:9px;opacity:.5">${ws.getDate()}/${ws.getMonth()+1}</span>`;
+    item.onclick=()=>openDetail(i);wl.appendChild(item);
+  });
+}
+document.getElementById('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--;}renderCal();};
+document.getElementById('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++;}renderCal();};
+
+// ── CURRENT WEEK ──
+function cwIdx(){for(let i=0;i<W.length;i++){if(!S['d'+i])return i;}return W.length-1;}
+function renderCW(){
+  const i=cwIdx();const w=W[i];
+  document.getElementById('cw-open-btn').onclick=()=>openDetail(i);
+  const b=document.getElementById('cw-body');
+  b.innerHTML=`<div class="cw-bar" style="background:${CC[i]}"><div class="cw-tag">WEEK ${w.num} · MONTH ${w.month}</div><div class="cw-title">${S['t'+i]||w.title}</div><div class="cw-hrs">⏱ ~${w.hours} hrs/week</div></div><div class="cw-days">${w.days.slice(0,3).map(d=>`<div class="cw-day-row"><div class="cw-day-tag">${d.label}</div><div class="cw-day-txt"><strong>${d.title}</strong> — ${d.text.substring(0,65)}…</div></div>`).join('')}</div>${w.project?`<div class="cw-proj">🧵 ${S['pn'+i]||w.project}</div>`:''}`;
+}
+
+// ── STATS ──
+function updateStats(){
+  const done=W.filter((_,i)=>S['d'+i]).length;
+  const pd=W.filter((w,i)=>w.project&&S['p'+i]).length;
+  const pct=Math.round(done/12*100);
+  document.getElementById('sb-pct').textContent=pct+'%';
+  document.getElementById('sb-fill').style.width=pct+'%';
+  document.getElementById('top-done').textContent=done;
+  document.getElementById('top-proj').textContent=pd;
+  ['hs-done','hs-proj','hs-pct'].forEach((id,ii)=>{const el=document.getElementById(id);if(el)el.textContent=[done,pd,pct+'%'][ii];});
+  ['hp-fill','prog-fill'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.width=pct+'%';});
+  const hp=document.getElementById('hp-pct');if(hp)hp.textContent=pct+'%';
+  ['prog-of','prog-pct-txt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=done+' of 12 weeks';});
+  const ps=document.getElementById('prog-stats');
+  if(ps)ps.innerHTML=`<div class="psc" style="background:var(--pink)"><div class="psc-n">${done}</div><div class="psc-l">Weeks Done</div></div><div class="psc" style="background:var(--blue)"><div class="psc-n">${12-done}</div><div class="psc-l">Remaining</div></div><div class="psc" style="background:var(--sage)"><div class="psc-n">${pd}</div><div class="psc-l">Projects Done</div></div><div class="psc" style="background:var(--orange)"><div class="psc-n">${pct}%</div><div class="psc-l">Overall</div></div>`;
+}
+
+function renderMPR(){
+  const el=document.getElementById('mpr-rows');if(!el)return;el.innerHTML='';
+  const data=[{lbl:'Month 1',col:'#e8a0b4'},{lbl:'Month 2',col:'#a8c890'},{lbl:'Month 3',col:'#90b8d8'}];
+  [1,2,3].forEach((m,mi)=>{
+    const mw=W.filter(w=>w.month===m);const md=mw.filter(w=>S['d'+W.indexOf(w)]).length;
+    const mp=Math.round(md/mw.length*100);
+    const row=document.createElement('div');row.className='mpr';
+    row.innerHTML=`<div class="mpr-lbl">${data[mi].lbl}</div><div class="mpr-track"><div class="mpr-fill" style="width:${mp}%;background:${data[mi].col}"></div></div><div class="mpr-pct">${mp}%</div>`;
+    el.appendChild(row);
+  });
+}
+
+function renderMiniGrid(){
+  const g=document.getElementById('mini-grid');if(!g)return;g.innerHTML='';
+  W.forEach((w,i)=>{
+    const done=!!S['d'+i];
+    const c=document.createElement('div');c.className='mini-card'+(done?' done':'');
+    c.innerHTML=`<div class="mini-card-top" style="background:${CC[i]}"><div class="mini-card-num">Wk ${w.num}</div><div class="mini-card-title">${(S['t'+i]||w.title).split(' ').slice(0,3).join(' ')}</div></div><div class="mini-card-body">${done?'<span style="font-weight:700;font-size:10px">✓</span>':''} ${w.project?'<span class="mini-proj-dot"></span>':''}</div>`;
+    c.onclick=()=>openDetail(i);g.appendChild(c);
+  });
+}
+
+function renderHomeProj(){
+  const el=document.getElementById('home-proj');if(!el)return;el.innerHTML='';
+  W.filter(w=>w.project).forEach(w=>{
+    const i=W.indexOf(w);const done=!!S['p'+i];
+    const item=document.createElement('div');item.className='proj-item';
+    const cb=document.createElement('div');cb.className='proj-cb'+(done?' done':'');cb.textContent=done?'✓':'';
+    cb.onclick=()=>{S['p'+i]=!S['p'+i];save();updateStats();renderHomeProj();renderProgress();};
+    item.innerHTML=`<div class="proj-name">${S['pn'+i]||w.project}</div><div class="proj-wk">Wk ${w.num}</div>`;
+    item.insertBefore(cb,item.firstChild);el.appendChild(item);
+  });
+}
+
+function renderHomeRes(){
+  const el=document.getElementById('home-res');if(!el)return;el.innerHTML='';
+  R.slice(0,5).forEach(r=>{
+    const item=document.createElement('div');item.className='res-quick';
+    item.innerHTML=`<span class="res-quick-icon">${r.icon}</span><div style="flex:1"><div class="res-quick-name">${r.name}</div><div class="res-quick-url">${r.url}</div></div><div class="rqpill ${r.price}">${r.price==='free'?'FREE':'PAID'}</div>`;
+    el.appendChild(item);
+  });
+}
+
+function renderSchedule(){
+  [1,2,3].forEach(m=>document.getElementById('grid-'+m).innerHTML='');
+  W.forEach((w,i)=>{
+    const done=!!S['d'+i];const c=document.createElement('div');
+    c.className=`wcard wcard-c${i}`+(done?' done':'');
+    const title=S['t'+i]||w.title;const proj=S['pn'+i]||w.project;
+    c.innerHTML=`<div class="wcard-top"><div class="wcard-num">WEEK ${w.num}${done?'<span class="wcard-check">✓</span>':''}</div><div class="wcard-title">${title}</div><div class="wcard-hrs">~${w.hours} hrs</div></div><div class="wcard-body"><div class="wcard-day">${w.days[0].label}: ${w.days[0].title}</div>${w.days[1]?`<div class="wcard-day">${w.days[1].label}: ${w.days[1].title}</div>`:''} ${w.project?`<div class="wcard-proj">🧵 ${proj}</div>`:''}</div>`;
+    c.onclick=()=>openDetail(i);document.getElementById('grid-'+w.month).appendChild(c);
+  });
+}
+
+function openDetail(i){
+  curIdx=i;const w=W[i];showView('detail');
+  document.querySelectorAll('.week-toggle').forEach(t=>t.classList.remove('active'));
+  const wt=document.getElementById('wt-'+i);if(wt)wt.classList.add('active');
+
+  // win bar color
+  const dw=document.getElementById('detail-win');
+  dw.querySelector('.detail-head-bar').style.background=CC[i];
+
+  // header
+  const dh=document.getElementById('detail-head');
+  dh.style.background=CC[i];
+  dh.innerHTML=`<div style="flex:1"><div class="d-tag">WEEK ${w.num} · MONTH ${w.month} · ~${w.hours} HRS/WEEK</div><div class="d-title" contenteditable="true" spellcheck="false" id="d-title">${S['t'+i]!==undefined?S['t'+i]:w.title}</div></div><button class="done-btn${S['d'+i]?' done':''}" id="done-btn" onclick="toggleDone()"><span id="done-icon">${S['d'+i]?'✓':'○'}</span> <span id="done-lbl">${S['d'+i]?'DONE':'MARK DONE'}</span></button>`;
+  document.getElementById('d-title').oninput=function(){S['t'+i]=this.textContent;save();buildWeekMenu();};
+
+  // project
+  const pa=document.getElementById('proj-area');pa.innerHTML='';
+  if(w.project){
+    const pb=document.createElement('div');pb.className='proj-banner';
+    pb.innerHTML=`<span style="font-size:20px;color:var(--icon-pink)">🧵</span><div style="flex:1"><div class="proj-banner-sub">PROJECT THIS WEEK</div><div class="proj-banner-name" contenteditable="true" spellcheck="false">${S['pn'+i]||w.project}</div></div>`;
+    pb.querySelector('.proj-banner-name').oninput=function(){S['pn'+i]=this.textContent;save();};
+    pa.appendChild(pb);
+  }
+
+  // cols
+  const dc=document.getElementById('detail-cols');dc.innerHTML='';
+  const left=document.createElement('div');const right=document.createElement('div');
+
+  // Teacher
+  const ti=document.createElement('div');ti.className='teacher-win';
+  ti.innerHTML=`<div class="teacher-bar"><span class="teacher-bar-title">🪡 Bobbin says:</span></div><div class="teacher-body"><div class="teacher-icon">🪡</div><div class="teacher-msg">${w.teacherMsg}</div></div>`;
+  left.appendChild(ti);
+
+  // Day panels
+  w.days.forEach((d,di)=>{
+    const dp=document.createElement('div');dp.className='day-win';
+    const barCol=CC[(i+di)%CC.length];
+    const bar=document.createElement('div');bar.className='day-win-bar';bar.style.background=barCol;
+    bar.innerHTML=`<span class="day-label-tag">${d.label}</span><span class="day-win-title">${d.title}</span><span class="day-hint">tick as you go</span>`;
+    const desc=document.createElement('div');desc.className='day-desc';desc.textContent=d.text;
+    const tlist=document.createElement('div');tlist.className='todo-list';
+    const todos=S[`todos_${i}_${di}`]||d.todos.map(t=>({text:t,done:false}));
+    todos.forEach((todo,ti2)=>{
+      const item=document.createElement('div');item.className='todo-item';
+      const cb=document.createElement('div');cb.className='todo-cb'+(todo.done?' done':'');cb.textContent=todo.done?'✓':'';
+      const txt=document.createElement('div');txt.className='todo-text'+(todo.done?' done-txt':'');
+      txt.setAttribute('contenteditable','true');txt.setAttribute('spellcheck','false');txt.textContent=todo.text;
+      cb.onclick=()=>{const ts=S[`todos_${i}_${di}`]||d.todos.map(t=>({text:t,done:false}));ts[ti2].done=!ts[ti2].done;S[`todos_${i}_${di}`]=ts;save();cb.className='todo-cb'+(ts[ti2].done?' done':'');cb.textContent=ts[ti2].done?'✓':'';txt.className='todo-text'+(ts[ti2].done?' done-txt':'');};
+      txt.oninput=()=>{const ts=S[`todos_${i}_${di}`]||d.todos.map(t=>({text:t,done:false}));ts[ti2].text=txt.textContent;S[`todos_${i}_${di}`]=ts;save();};
+      item.append(cb,txt);tlist.appendChild(item);
+    });
+    const ab=document.createElement('button');ab.className='add-todo-btn';ab.textContent='+ ADD TASK';
+    ab.onclick=()=>{const ts=S[`todos_${i}_${di}`]||d.todos.map(t=>({text:t,done:false}));ts.push({text:'New task...',done:false});S[`todos_${i}_${di}`]=ts;save();const ni=ts.length-1;const item=document.createElement('div');item.className='todo-item';const cb2=document.createElement('div');cb2.className='todo-cb';cb2.textContent='';const txt2=document.createElement('div');txt2.className='todo-text';txt2.setAttribute('contenteditable','true');txt2.setAttribute('spellcheck','false');txt2.textContent='New task...';cb2.onclick=()=>{ts[ni].done=!ts[ni].done;S[`todos_${i}_${di}`]=ts;save();cb2.className='todo-cb'+(ts[ni].done?' done':'');cb2.textContent=ts[ni].done?'✓':'';txt2.className='todo-text'+(ts[ni].done?' done-txt':'');};txt2.oninput=()=>{ts[ni].text=txt2.textContent;S[`todos_${i}_${di}`]=ts;save();};item.append(cb2,txt2);tlist.insertBefore(item,ab);txt2.focus();document.execCommand('selectAll',false,null);};
+    tlist.appendChild(ab);
+    dp.append(bar,desc,tlist);left.appendChild(dp);
+  });
+
+  // Right: Links
+  const lw=document.createElement('div');lw.className='win';lw.style.marginBottom='12px';
+  lw.innerHTML=`<div class="win-bar" style="background:var(--pink)"><span class="win-bar-title">🔗 Links &amp; Resources</span></div>`;
+  const lb=document.createElement('div');lb.className='win-body';
+  (w.links||[]).forEach(lk=>{const item=document.createElement('div');item.className='link-item';item.innerHTML=`<div class="link-icon">${lk.icon}</div><div style="flex:1"><div class="link-name">${lk.name}</div><div class="link-url">${lk.url}</div><div class="link-desc">${lk.desc}</div></div><span class="link-pill ${lk.price}">${lk.price==='free'?'FREE':'PAID'}</span>`;lb.appendChild(item);});
+  lw.appendChild(lb);right.appendChild(lw);
+
+  // Right: Notes
+  if((w.notes||[]).length){
+    const nw=document.createElement('div');nw.className='win';nw.style.marginBottom='12px';
+    nw.innerHTML=`<div class="win-bar" style="background:var(--orange)"><span class="win-bar-title">📌 Tips &amp; Notes</span></div>`;
+    const nb2=document.createElement('div');nb2.className='win-body';
+    w.notes.forEach((n,ni)=>{const div=document.createElement('div');div.className=`note-block ${n.type}`;const ed=document.createElement('div');ed.className='note-edit';ed.setAttribute('contenteditable','true');ed.setAttribute('spellcheck','false');const k=`nt${i}_${ni}`;ed.textContent=S[k]!==undefined?S[k]:n.text;ed.oninput=()=>{S[k]=ed.textContent;save();};div.appendChild(ed);nb2.appendChild(div);});
+    nw.appendChild(nb2);right.appendChild(nw);
+  }
+
+  // Right: Guide
+  const gw=document.createElement('div');gw.className='win';
+  gw.innerHTML=`<div class="win-bar" style="background:var(--sage)"><span class="win-bar-title">📋 Week Guide</span></div>`;
+  const gb=document.createElement('div');gb.className='win-body';
+  w.days.forEach((d,di)=>{const s=document.createElement('div');s.className='guide-step';s.innerHTML=`<div class="step-num">${di+1}</div><div><div class="step-title">${d.label}: ${d.title}</div><div class="step-desc">${d.text}</div></div>`;gb.appendChild(s);});
+  gw.appendChild(gb);right.appendChild(gw);
+
+  dc.appendChild(left);dc.appendChild(right);
+}
+
+function toggleDone(){
+  if(curIdx===null)return;S['d'+curIdx]=!S['d'+curIdx];save();
+  const isDone=!!S['d'+curIdx];
+  const db=document.getElementById('done-btn');if(db){db.className='done-btn'+(isDone?' done':'');}
+  const di2=document.getElementById('done-icon');if(di2)di2.textContent=isDone?'✓':'○';
+  const dl=document.getElementById('done-lbl');if(dl)dl.textContent=isDone?'DONE':'MARK DONE';
+  updateStats();renderSchedule();renderProgress();renderMiniGrid();renderCW();buildWeekMenu();
+}
+
+function renderResPage(){
+  const g=document.getElementById('res-grid');g.innerHTML='';
+  R.forEach((r,ri)=>{const cols=['var(--pink)','var(--green)','var(--purple)','var(--blue)','var(--orange)','var(--sage)'];const bc=cols[ri%cols.length];const c=document.createElement('div');c.className='rpc';c.innerHTML=`<div class="rpc-top"><div style="font-size:18px;color:var(--icon-pink)">${r.icon}</div><span class="rqpill ${r.price}">${r.price==='free'?'FREE':'PAID'}</span></div><div class="win-bar" style="background:${bc};margin:-0px -14px 8px;padding:5px 14px"><div class="rpc-name">${r.name}</div></div><div class="rpc-url">${r.url}</div><div class="rpc-desc">${r.desc}</div>`;g.appendChild(c);});
+}
+
+function renderProgress(){
+  const pl=document.getElementById('prog-proj');const wl=document.getElementById('prog-weeks');
+  if(!pl)return;pl.innerHTML='';wl.innerHTML='';
+  W.filter(w=>w.project).forEach(w=>{
+    const i=W.indexOf(w);const done=!!S['p'+i];
+    const item=document.createElement('div');item.className='check-item';
+    const cb=document.createElement('div');cb.className='check-box'+(done?' done':'');cb.textContent=done?'✓':'';
+    cb.onclick=()=>{S['p'+i]=!S['p'+i];save();updateStats();renderProgress();renderHomeProj();};
+    item.innerHTML=`<div class="check-name">${S['pn'+i]||w.project}</div><div class="check-meta">Wk ${w.num}</div>`;
+    item.insertBefore(cb,item.firstChild);pl.appendChild(item);
+  });
+  W.forEach((w,i)=>{
+    const done=!!S['d'+i];const item=document.createElement('div');item.className='check-item';
+    const cb=document.createElement('div');cb.className='check-box'+(done?' done':'');cb.textContent=done?'✓':'';
+    cb.onclick=()=>{S['d'+i]=!S['d'+i];save();updateStats();renderSchedule();renderProgress();renderMiniGrid();renderCW();buildWeekMenu();};
+    item.innerHTML=`<div class="check-name" style="font-size:10px">${S['t'+i]||w.title}</div><div class="check-meta">M${w.month}</div>`;
+    item.insertBefore(cb,item.firstChild);wl.appendChild(item);
+  });
+  updateStats();
+}
+
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  const ni=document.getElementById('nav-'+name);if(ni)ni.classList.add('active');
+  // title stays fixed in topbar
+  document.getElementById('back-btn').style.display=name==='detail'?'flex':'none';
+  document.getElementById('content').scrollTop=0;
+  if(name==='resources')renderResPage();
+  if(name==='progress'){updateStats();renderProgress();}
+  if(name==='schedule')renderSchedule();
+  if(name==='overview'){renderCW();renderMiniGrid();renderHomeProj();renderHomeRes();updateStats();renderMPR();renderCal();}
+}
+
+buildWeekMenu();
+renderCW();renderMiniGrid();renderHomeProj();renderHomeRes();updateStats();renderMPR();renderCal();
+</script>
+</body>
+</html>
